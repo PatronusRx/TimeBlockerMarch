@@ -1,0 +1,54 @@
+import Foundation
+
+public struct AnalyticsService {
+    public init() {}
+
+    public func totalTimeByCategory(activities: [Activity]) -> [Activity.Category: TimeInterval] {
+        activities.reduce(into: [:]) { result, activity in
+            result[activity.category, default: 0] += activity.duration
+        }
+    }
+
+    public func completionRate(activities: [Activity]) -> Double {
+        guard !activities.isEmpty else {
+            return 0
+        }
+
+        let completed = activities.filter(\.isCompleted).count
+        return Double(completed) / Double(activities.count)
+    }
+
+    public func currentStreak(activities: [Activity]) -> Int {
+        let calendar = Calendar.current
+        let completedDays = Set(
+            activities
+                .filter(\.isCompleted)
+                .map { calendar.startOfDay(for: $0.startTime) }
+        )
+
+        guard !completedDays.isEmpty else {
+            return 0
+        }
+
+        var streak = 0
+        var day = calendar.startOfDay(for: Date())
+
+        while completedDays.contains(day) {
+            streak += 1
+            guard let previousDay = calendar.date(byAdding: .day, value: -1, to: day) else {
+                break
+            }
+            day = previousDay
+        }
+
+        return streak
+    }
+
+    public func dailyTotals(activities: [Activity]) -> [Date: TimeInterval] {
+        let calendar = Calendar.current
+        return activities.reduce(into: [:]) { result, activity in
+            let day = calendar.startOfDay(for: activity.startTime)
+            result[day, default: 0] += activity.duration
+        }
+    }
+}

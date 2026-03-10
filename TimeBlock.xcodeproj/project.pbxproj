@@ -1,0 +1,462 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 63;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		128B74571DBBA986C26FEAAB /* TimeBlockWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1731AAC96213F2710455C783 /* TimeBlockWatchApp.swift */; };
+		59E45C61AFA16DB726670BBF /* Shared in Frameworks */ = {isa = PBXBuildFile; productRef = AC77D52B807DCA45AAC3446D /* Shared */; };
+		8FF1934C748143F2EF8065E9 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 50EB4674A722E453C4CDED6D /* Assets.xcassets */; };
+		9129DB5BD10ACE41840199F7 /* Shared in Frameworks */ = {isa = PBXBuildFile; productRef = E1CE241501D41C253CD77EFF /* Shared */; };
+		FEDDB6AFB86CC31FFFCDD02C /* TimeBlockiOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2163D67F210D20981A721914 /* TimeBlockiOSApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		1731AAC96213F2710455C783 /* TimeBlockWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeBlockWatchApp.swift; sourceTree = "<group>"; };
+		2163D67F210D20981A721914 /* TimeBlockiOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeBlockiOSApp.swift; sourceTree = "<group>"; };
+		23B739E2C5471083F30EC626 /* TimeBlockiOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TimeBlockiOS.entitlements; sourceTree = "<group>"; };
+		433FC737F763CB6EA1B84C80 /* TimeBlockWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; name = TimeBlockWatch.app; path = "TimeBlock Watch.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		50EB4674A722E453C4CDED6D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		9BA4E54A59B539E49E88E499 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		BBA7BD0D0187715C8C91D6BE /* TimeBlockWatch.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TimeBlockWatch.entitlements; sourceTree = "<group>"; };
+		BBB372A7C94F721D327BFC87 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		EE3C4692A2BE0C74E07ACA17 /* timetracker_march */ = {isa = PBXFileReference; lastKnownFileType = folder; name = timetracker_march; path = .; sourceTree = SOURCE_ROOT; };
+		EEBE49743EFC9ADE45649308 /* TimeBlock.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TimeBlock.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		5D9D0AB4521A089AB3EA9A4F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				59E45C61AFA16DB726670BBF /* Shared in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E3326B97C6B9C8A9543175B6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9129DB5BD10ACE41840199F7 /* Shared in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1BDC4B800ED30646BF3D9C7D /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				EE3C4692A2BE0C74E07ACA17 /* timetracker_march */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		6E669EA0193816702881383C = {
+			isa = PBXGroup;
+			children = (
+				98EF0A1845B41A264A79B6CB /* App */,
+				BB01D445E02A4764F3F2EB14 /* App */,
+				1BDC4B800ED30646BF3D9C7D /* Packages */,
+				E9316BD6F9AD4438FA93D956 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		98EF0A1845B41A264A79B6CB /* App */ = {
+			isa = PBXGroup;
+			children = (
+				50EB4674A722E453C4CDED6D /* Assets.xcassets */,
+				9BA4E54A59B539E49E88E499 /* Info.plist */,
+				23B739E2C5471083F30EC626 /* TimeBlockiOS.entitlements */,
+				2163D67F210D20981A721914 /* TimeBlockiOSApp.swift */,
+			);
+			name = App;
+			path = Sources/iOS/App;
+			sourceTree = "<group>";
+		};
+		BB01D445E02A4764F3F2EB14 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				BBB372A7C94F721D327BFC87 /* Info.plist */,
+				BBA7BD0D0187715C8C91D6BE /* TimeBlockWatch.entitlements */,
+				1731AAC96213F2710455C783 /* TimeBlockWatchApp.swift */,
+			);
+			name = App;
+			path = Sources/watchOS/App;
+			sourceTree = "<group>";
+		};
+		E9316BD6F9AD4438FA93D956 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				EEBE49743EFC9ADE45649308 /* TimeBlock.app */,
+				433FC737F763CB6EA1B84C80 /* TimeBlockWatch.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		67AA1C8910449C832953C897 /* TimeBlockWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A38D3B8A2FD6D0C94D0942D1 /* Build configuration list for PBXNativeTarget "TimeBlockWatch" */;
+			buildPhases = (
+				B23BB150CC2EAE6AB2C50D4B /* Sources */,
+				E3326B97C6B9C8A9543175B6 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TimeBlockWatch;
+			packageProductDependencies = (
+				E1CE241501D41C253CD77EFF /* Shared */,
+			);
+			productName = TimeBlockWatch;
+			productReference = 433FC737F763CB6EA1B84C80 /* TimeBlockWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C017B12A1C1AB0ED81604EAE /* TimeBlockiOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0A06DD4EA2F8F937028ECF86 /* Build configuration list for PBXNativeTarget "TimeBlockiOS" */;
+			buildPhases = (
+				46193146159DAE45F5B76FB0 /* Sources */,
+				76FA5139976622B0E8BD7224 /* Resources */,
+				5D9D0AB4521A089AB3EA9A4F /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TimeBlockiOS;
+			packageProductDependencies = (
+				AC77D52B807DCA45AAC3446D /* Shared */,
+			);
+			productName = TimeBlockiOS;
+			productReference = EEBE49743EFC9ADE45649308 /* TimeBlock.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C1A2AE589934EB8B320E9E29 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					67AA1C8910449C832953C897 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					C017B12A1C1AB0ED81604EAE = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 0190227AB981529ACF3E6841 /* Build configuration list for PBXProject "TimeBlock" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 6E669EA0193816702881383C;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				F05750C2799402AB4ADF2308 /* XCLocalSwiftPackageReference "." */,
+			);
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				67AA1C8910449C832953C897 /* TimeBlockWatch */,
+				C017B12A1C1AB0ED81604EAE /* TimeBlockiOS */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		76FA5139976622B0E8BD7224 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8FF1934C748143F2EF8065E9 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		46193146159DAE45F5B76FB0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FEDDB6AFB86CC31FFFCDD02C /* TimeBlockiOSApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B23BB150CC2EAE6AB2C50D4B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				128B74571DBBA986C26FEAAB /* TimeBlockWatchApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		28C18EC81325BF906C3621B7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
+				CODE_SIGN_ENTITLEMENTS = Sources/iOS/App/TimeBlockiOS.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Sources/iOS/App/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.timeblock.ios;
+				PRODUCT_NAME = TimeBlock;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		4B913C8C76EA01ABB10A3B37 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.1;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Debug;
+		};
+		61798FFE2A321C59EBCE9884 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Sources/watchOS/App/TimeBlockWatch.entitlements;
+				INFOPLIST_FILE = Sources/watchOS/App/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.timeblock.ios.watch;
+				PRODUCT_NAME = "TimeBlock Watch";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Release;
+		};
+		90AA59AE1BD7EBF5192FBE6F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Sources/watchOS/App/TimeBlockWatch.entitlements;
+				INFOPLIST_FILE = Sources/watchOS/App/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.timeblock.ios.watch;
+				PRODUCT_NAME = "TimeBlock Watch";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Debug;
+		};
+		BB00D885D714FC5A41E1D0DC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
+				CODE_SIGN_ENTITLEMENTS = Sources/iOS/App/TimeBlockiOS.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Sources/iOS/App/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.timeblock.ios;
+				PRODUCT_NAME = TimeBlock;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		DDBB54CC58FB750B4A91F8DE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.1;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0190227AB981529ACF3E6841 /* Build configuration list for PBXProject "TimeBlock" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4B913C8C76EA01ABB10A3B37 /* Debug */,
+				DDBB54CC58FB750B4A91F8DE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		0A06DD4EA2F8F937028ECF86 /* Build configuration list for PBXNativeTarget "TimeBlockiOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BB00D885D714FC5A41E1D0DC /* Debug */,
+				28C18EC81325BF906C3621B7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A38D3B8A2FD6D0C94D0942D1 /* Build configuration list for PBXNativeTarget "TimeBlockWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				90AA59AE1BD7EBF5192FBE6F /* Debug */,
+				61798FFE2A321C59EBCE9884 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		F05750C2799402AB4ADF2308 /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		AC77D52B807DCA45AAC3446D /* Shared */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Shared;
+		};
+		E1CE241501D41C253CD77EFF /* Shared */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Shared;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = C1A2AE589934EB8B320E9E29 /* Project object */;
+}

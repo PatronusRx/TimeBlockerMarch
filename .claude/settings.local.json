@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(brew list:*)",
+      "Bash(xcodegen generate:*)",
+      "Bash(open:*)",
+      "Bash(xcrun simctl:*)",
+      "Bash(osascript:*)",
+      "Bash(xcodebuild:*)",
+      "Bash(swift test:*)",
+      "Bash(swift build:*)"
+    ]
+  }
+}

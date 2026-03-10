@@ -1,0 +1,12 @@
+
+Showing Recent Issues
+
+Build target Shared with configuration Debug
+error: The package product 'Supabase' requires minimum platform version 10.15 for the macOS platform, but this target supports 10.13 (in target 'Shared' from project 'Shared')
+
+
+The package product 'Supabase' requires minimum platform version 10.15 for the macOS platform, but this target supports 10.13
+
+
+
+Build failed    2026-03-09, 7:34 PM    0.6 seconds

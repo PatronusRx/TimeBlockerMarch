@@ -1,0 +1,48 @@
+name: TimeBlock
+options:
+  bundleIdPrefix: com.timeblock
+  deploymentTarget:
+    iOS: "26.0"
+    watchOS: "26.0"
+packages:
+  Shared:
+    path: .
+settings:
+  base:
+    SWIFT_VERSION: 5.10
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    CURRENT_PROJECT_VERSION: 1
+    MARKETING_VERSION: 1.0.0
+targets:
+  TimeBlockiOS:
+    type: application
+    platform: iOS
+    deploymentTarget: "26.0"
+    sources:
+      - Sources/iOS/App
+    dependencies:
+      - package: Shared
+        product: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.timeblock.ios
+        PRODUCT_NAME: TimeBlock
+        INFOPLIST_FILE: Sources/iOS/App/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Sources/iOS/App/TimeBlockiOS.entitlements
+        TARGETED_DEVICE_FAMILY: "1,2"
+  TimeBlockWatch:
+    type: application
+    platform: watchOS
+    deploymentTarget: "26.0"
+    sources:
+      - Sources/watchOS/App
+    dependencies:
+      - package: Shared
+        product: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.timeblock.ios.watch
+        PRODUCT_NAME: TimeBlock Watch
+        INFOPLIST_FILE: Sources/watchOS/App/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Sources/watchOS/App/TimeBlockWatch.entitlements

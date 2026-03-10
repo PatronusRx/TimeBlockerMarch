@@ -1,0 +1,5 @@
+# Xcode / Swift Package Manager
+.build/
+DerivedData/
+*.xcuserstate
+.DS_Store
