@@ -3,10 +3,17 @@ import Foundation
 public struct AnalyticsService {
     public init() {}
 
-    public func totalTimeByCategory(activities: [Activity]) -> [Activity.Category: TimeInterval] {
-        activities.reduce(into: [:]) { result, activity in
-            result[activity.category, default: 0] += activity.duration
+    public func totalTimeByCategory(activities: [Activity], focusSessions: [FocusSession]) -> [Activity.Category: TimeInterval] {
+        var result: [Activity.Category: TimeInterval] = [:]
+        
+        // For each focus session, find its activity and add elapsed time to the category
+        for session in focusSessions {
+            if let activity = activities.first(where: { $0.id == session.blockID }) {
+                result[activity.category, default: 0] += session.elapsed
+            }
         }
+        
+        return result
     }
 
     public func completionRate(activities: [Activity]) -> Double {
@@ -50,5 +57,38 @@ public struct AnalyticsService {
             let day = calendar.startOfDay(for: activity.startTime)
             result[day, default: 0] += activity.duration
         }
+    }
+
+    public func totalFocusedTimeToday(focusSessions: [FocusSession]) -> TimeInterval {
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: Date())
+        return focusSessions
+            .filter { session in
+                calendar.startOfDay(for: session.startDate) == today
+            }
+            .reduce(0) { $0 + $1.elapsed }
+    }
+
+    public func plannedVsActualDelta(activities: [Activity], focusSessions: [FocusSession]) -> (planned: TimeInterval, actual: TimeInterval, delta: TimeInterval) {
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: Date())
+        
+        // Planned: sum of all activities scheduled for today
+        let plannedTime = activities
+            .filter { activity in
+                calendar.startOfDay(for: activity.startTime) == today
+            }
+            .reduce(0) { $0 + $1.duration }
+        
+        // Actual: sum of all focus sessions for today
+        let actualTime = focusSessions
+            .filter { session in
+                calendar.startOfDay(for: session.startDate) == today
+            }
+            .reduce(0) { $0 + $1.elapsed }
+        
+        let delta = actualTime - plannedTime
+        
+        return (planned: plannedTime, actual: actualTime, delta: delta)
     }
 }
