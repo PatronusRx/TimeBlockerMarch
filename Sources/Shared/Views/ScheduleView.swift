@@ -76,9 +76,15 @@ public struct ScheduleView: View {
                 Button {
                     showAddSheet = true
                 } label: {
-                    Image(systemName: "plus.circle.fill")
-                        .font(.title3)
-                        .foregroundStyle(DS.Color.textSecondary)
+                    Label("Add", systemImage: "plus")
+                        .font(.subheadline.weight(.semibold))
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 6)
+                        .background(
+                            Capsule()
+                                .fill(Color.accentColor)
+                        )
+                        .foregroundStyle(.white)
                 }
                 .buttonStyle(.plain)
             }
@@ -87,20 +93,24 @@ public struct ScheduleView: View {
             HStack(spacing: 0) {
                 ForEach(weekDates(for: manager.selectedDate), id: \.self) { date in
                     let isSelected = calendar.isDate(date, inSameDayAs: manager.selectedDate)
+                    let isToday    = calendar.isDateInToday(date)
                     Button {
                         manager.selectedDate = date
                     } label: {
-                        VStack(spacing: 4) {
-                            Text(dayNumberString(date))
-                                .font(.system(.body, design: .rounded).bold())
-                                .foregroundStyle(isSelected ? .white : DS.Color.textPrimary)
+                        VStack(spacing: 3) {
                             Text(weekdayAbbreviation(date))
-                                .font(DS.Font.weekdayAbbr)
-                                .kerning(0.8)
-                                .foregroundStyle(isSelected ? .white.opacity(0.8) : DS.Color.textSecondary)
+                                .font(.system(.caption2, design: .rounded, weight: .medium))
+                                .kerning(0.5)
+                                .foregroundStyle(isSelected ? .white.opacity(0.85) : DS.Color.textSecondary)
+                            Text(dayNumberString(date))
+                                .font(.system(.callout, design: .rounded, weight: isSelected ? .bold : .medium))
+                                .foregroundStyle(isSelected ? .white : (isToday ? Color.accentColor : DS.Color.textPrimary))
+                            Circle()
+                                .fill(isToday && !isSelected ? Color.accentColor : Color.clear)
+                                .frame(width: 4, height: 4)
                         }
                         .frame(maxWidth: .infinity)
-                        .padding(.vertical, DS.Spacing.sm)
+                        .padding(.vertical, 6)
                         .background(
                             RoundedRectangle(cornerRadius: DS.Radius.dayButton, style: .continuous)
                                 .fill(isSelected ? Color.accentColor : Color.clear)
@@ -113,35 +123,43 @@ public struct ScheduleView: View {
             .padding(.horizontal, DS.Spacing.sm)
 
             Divider()
+                .opacity(0.4)
         }
         .padding(.top, DS.Spacing.xs)
+        .background(DS.Color.blockBackground)
     }
 
     // MARK: - Day Timeline
 
+    private let hourHeight: CGFloat = 64
+
     private func dayTimeline(width: CGFloat, availableHeight: CGFloat) -> some View {
-        let hourHeight = availableHeight / 12
-
         return ScrollViewReader { proxy in
-            ScrollView(.vertical, showsIndicators: true) {
+            ScrollView(.vertical, showsIndicators: false) {
                 ZStack(alignment: .topLeading) {
-                    hourGrid(hourHeight: hourHeight)
+                    hourGrid()
 
-                    let totalBlockWidth = max(width - hourLabelWidth - 16, 0)
-                    let layout = computeOverlapLayout(manager.activitiesForSelectedDate)
-                    ForEach(manager.activitiesForSelectedDate) { activity in
-                        let info = layout[activity.id] ?? LayoutInfo(column: 0, totalColumns: 1)
-                        taskBlock(
-                            activity,
-                            totalWidth: totalBlockWidth,
-                            column: info.column,
-                            totalColumns: info.totalColumns,
-                            hourHeight: hourHeight
-                        )
+                    let totalBlockWidth = max(width - hourLabelWidth - 20, 0)
+                    let activities = manager.activitiesForSelectedDate
+
+                    if activities.isEmpty {
+                        emptyDayView
+                            .offset(x: hourLabelWidth + 20, y: hourHeight * 8)
+                    } else {
+                        let layout = computeOverlapLayout(activities)
+                        ForEach(activities) { activity in
+                            let info = layout[activity.id] ?? LayoutInfo(column: 0, totalColumns: 1)
+                            taskBlock(
+                                activity,
+                                totalWidth: totalBlockWidth,
+                                column: info.column,
+                                totalColumns: info.totalColumns
+                            )
+                        }
                     }
 
                     if calendar.isDateInToday(manager.selectedDate) {
-                        currentTimeIndicator(width: width, hourHeight: hourHeight)
+                        currentTimeIndicator(width: width)
                     }
                 }
                 .frame(height: 24 * hourHeight)
@@ -171,37 +189,60 @@ public struct ScheduleView: View {
         }
     }
 
+    // MARK: - Empty Day View
+
+    private var emptyDayView: some View {
+        VStack(spacing: DS.Spacing.sm) {
+            Image(systemName: "calendar.badge.plus")
+                .font(.system(size: 36))
+                .foregroundStyle(DS.Color.textSecondary.opacity(0.35))
+            Text("No events")
+                .font(.system(.subheadline, design: .rounded, weight: .medium))
+                .foregroundStyle(DS.Color.textSecondary.opacity(0.5))
+            Text("Tap + to add one")
+                .font(.caption)
+                .foregroundStyle(DS.Color.textSecondary.opacity(0.35))
+        }
+        .frame(width: 160)
+    }
+
     // MARK: - Hour Grid
 
-    private func hourGrid(hourHeight: CGFloat) -> some View {
+    private func hourGrid() -> some View {
         VStack(spacing: 0) {
             ForEach(0..<24, id: \.self) { hour in
-                hourRow(hour: hour, hourHeight: hourHeight)
+                hourRow(hour: hour)
             }
         }
     }
 
-    private func hourRow(hour: Int, hourHeight: CGFloat) -> some View {
+    private func hourRow(hour: Int) -> some View {
         HStack(alignment: .top, spacing: 0) {
+            // Hour label — aligned to the hour line
             Text(hourLabel(hour))
-                .font(DS.Font.hourLabel)
-                .foregroundStyle(DS.Color.textSecondary)
+                .font(.system(.caption2, design: .rounded))
+                .foregroundStyle(calendar.isDateInToday(manager.selectedDate) && calendar.component(.hour, from: now) == hour
+                    ? Color.accentColor
+                    : DS.Color.textSecondary.opacity(0.6))
                 .frame(width: hourLabelWidth, alignment: .trailing)
-                .padding(.trailing, DS.Spacing.sm)
-                .offset(y: -6)
+                .padding(.trailing, 10)
+                .offset(y: -7)
 
             VStack(spacing: 0) {
+                // Solid hour line
                 Rectangle()
-                    .fill(DS.Color.hourLine)
+                    .fill(DS.Color.hourLine.opacity(1.4))
                     .frame(height: 0.5)
                 Spacer()
             }
+            // 15-min sub-ticks only (quieter)
             .overlay(alignment: .topLeading) {
-                ForEach(1..<12, id: \.self) { tick in
+                ForEach([1, 2, 3], id: \.self) { quarter in
                     Rectangle()
-                        .fill(Color.primary.opacity(tick % 3 == 0 ? 0.05 : 0.025))
+                        .fill(Color.primary.opacity(quarter == 2 ? 0.055 : 0.028))
                         .frame(maxWidth: .infinity, maxHeight: 0.5)
-                        .offset(y: CGFloat(tick) * hourHeight / 12)
+                        .padding(.leading, 6)
+                        .offset(y: CGFloat(quarter) * hourHeight / 4)
                 }
             }
         }
@@ -302,65 +343,131 @@ public struct ScheduleView: View {
         _ activity: Activity,
         totalWidth: CGFloat,
         column: Int,
-        totalColumns: Int,
-        hourHeight: CGFloat
+        totalColumns: Int
     ) -> some View {
         let startFraction = hourFraction(from: activity.startTime)
-        let endFraction = hourFraction(from: activity.endTime)
-        let yOffset = CGFloat(startFraction) * hourHeight
-        let blockHeight = max(CGFloat(endFraction - startFraction) * hourHeight, hourHeight * 0.25)
-        let catColor = DS.Color.category(activity.category)
-        let isActive = manager.blockState.currentBlock?.id == activity.id
+        let endFraction   = hourFraction(from: activity.endTime)
+        let yOffset       = CGFloat(startFraction) * hourHeight
+        // Minimum height: 15 min = hourHeight / 4; never shorter than that
+        let naturalHeight = CGFloat(endFraction - startFraction) * hourHeight
+        let blockHeight   = max(naturalHeight, hourHeight / 4)
+        let catColor      = DS.Color.category(activity.category)
+        let isActive      = manager.blockState.currentBlock?.id == activity.id
+        let isCompleted   = activity.isCompleted
 
-        let gap: CGFloat = 3
-        let columnWidth = (totalWidth - gap * CGFloat(totalColumns - 1)) / CGFloat(totalColumns)
-        let xOffset = hourLabelWidth + DS.Spacing.sm + CGFloat(column) * (columnWidth + gap)
+        let gap: CGFloat  = 4
+        let columnWidth   = (totalWidth - gap * CGFloat(totalColumns - 1)) / CGFloat(totalColumns)
+        let xOffset       = hourLabelWidth + 12 + CGFloat(column) * (columnWidth + gap)
 
-        return HStack(spacing: 0) {
-            RoundedRectangle(cornerRadius: 1.5)
-                .fill(catColor)
-                .frame(width: 3)
+        // Adaptive layout depending on how tall the block actually is
+        let isShort       = blockHeight < hourHeight * 0.55  // < ~35pt — single line only
+        let radius: CGFloat = min(blockHeight / 2, 10)
 
-            VStack(alignment: .leading, spacing: 2) {
-                Text("\(activity.title): \(timeRangeString(for: activity))")
-                    .font(DS.Font.blockTitle)
-                    .foregroundStyle(catColor)
-                    .lineLimit(blockHeight > hourHeight * 0.5 ? 2 : 1)
+        return Group {
+            ZStack(alignment: .topLeading) {
+                // Background fill
+                RoundedRectangle(cornerRadius: radius, style: .continuous)
+                    .fill(
+                        isActive
+                            ? catColor.opacity(0.22)
+                            : catColor.opacity(0.11)
+                    )
+
+                // Subtle inner border
+                RoundedRectangle(cornerRadius: radius, style: .continuous)
+                    .strokeBorder(
+                        catColor.opacity(isActive ? 0.45 : 0.18),
+                        lineWidth: isActive ? 1.5 : 0.75
+                    )
+
+                HStack(spacing: 0) {
+                    // Left accent pill
+                    RoundedRectangle(cornerRadius: 2, style: .continuous)
+                        .fill(catColor.opacity(isCompleted ? 0.4 : 1))
+                        .frame(width: 4)
+                        .padding(.vertical, 3)
+                        .padding(.leading, 3)
+
+                    if isShort {
+                        // Short event: one compact line
+                        Text(activity.title)
+                            .font(.system(.caption, design: .rounded, weight: .semibold))
+                            .foregroundStyle(catColor)
+                            .lineLimit(1)
+                            .padding(.leading, 6)
+                            .padding(.trailing, 6)
+                    } else {
+                        // Normal event: title on top, time below
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(activity.title)
+                                .font(.system(.subheadline, design: .rounded, weight: .semibold))
+                                .foregroundStyle(isCompleted ? DS.Color.textSecondary : catColor)
+                                .lineLimit(blockHeight > hourHeight * 1.1 ? 2 : 1)
+                                .strikethrough(isCompleted, color: DS.Color.textSecondary)
+
+                            Text(timeRangeString(for: activity))
+                                .font(.system(.caption2, design: .rounded))
+                                .foregroundStyle(DS.Color.textSecondary.opacity(0.8))
+                                .lineLimit(1)
+                        }
+                        .padding(.leading, 7)
+                        .padding(.trailing, 6)
+                        .padding(.vertical, 5)
+                    }
+
+                    Spacer(minLength: 0)
+
+                    // Active pulse dot
+                    if isActive {
+                        Circle()
+                            .fill(catColor)
+                            .frame(width: 6, height: 6)
+                            .padding(.trailing, 7)
+                            .padding(.top, 7)
+                    }
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             }
-            .padding(.horizontal, totalColumns > 2 ? 6 : 10)
-            .padding(.vertical, totalColumns > 2 ? 4 : 6)
         }
-        .frame(width: columnWidth, height: blockHeight, alignment: .topLeading)
-        .background(
-            RoundedRectangle(cornerRadius: totalColumns > 2 ? 10 : DS.Radius.block, style: .continuous)
-                .fill(isActive ? catColor.opacity(0.20) : catColor.opacity(0.12))
-        )
+        .frame(width: columnWidth, height: blockHeight)
         .shadow(
-            color: isActive ? catColor.opacity(0.18) : .black.opacity(0.05),
-            radius: isActive ? 12 : 4,
+            color: isActive ? catColor.opacity(0.22) : .black.opacity(0.04),
+            radius: isActive ? 10 : 3,
             x: 0,
-            y: isActive ? 4 : 2
+            y: isActive ? 4 : 1
         )
-        .scaleEffect(isActive ? 1.01 : 1.0)
-        .animation(.spring(response: 0.4), value: isActive)
+        .scaleEffect(isActive ? 1.012 : 1.0, anchor: .center)
+        .animation(.spring(response: 0.35, dampingFraction: 0.75), value: isActive)
         .offset(x: xOffset, y: yOffset)
     }
 
     // MARK: - Current Time Indicator
 
-    private func currentTimeIndicator(width: CGFloat, hourHeight: CGFloat) -> some View {
+    private func currentTimeIndicator(width: CGFloat) -> some View {
         let fraction = hourFraction(from: now)
-        let yOffset = CGFloat(fraction) * hourHeight
+        let yOffset  = CGFloat(fraction) * hourHeight
 
         return HStack(spacing: 0) {
+            // Leading dot aligned with the hour label edge
             Circle()
-                .fill(DS.Color.timeIndicator)
-                .frame(width: 8, height: 8)
+                .fill(Color.red)
+                .frame(width: 9, height: 9)
+                .shadow(color: .red.opacity(0.4), radius: 4, x: 0, y: 0)
+
+            // Full-width line across the event area
             Rectangle()
-                .fill(DS.Color.timeIndicator)
-                .frame(height: 1)
+                .fill(
+                    LinearGradient(
+                        colors: [Color.red, Color.red.opacity(0.2)],
+                        startPoint: .leading,
+                        endPoint: .trailing
+                    )
+                )
+                .frame(height: 1.5)
         }
-        .offset(x: hourLabelWidth - 4, y: yOffset - 4)
+        .frame(maxWidth: .infinity)
+        .offset(x: hourLabelWidth - 2, y: yOffset - 4.5)
+        .allowsHitTesting(false)
     }
 
     // MARK: - Helpers
@@ -380,10 +487,10 @@ public struct ScheduleView: View {
     }
 
     private func hourLabel(_ hour: Int) -> String {
-        if hour == 0 { return "12A" }
-        if hour < 12 { return "\(hour)A" }
-        if hour == 12 { return "12P" }
-        return "\(hour - 12)P"
+        if hour == 0  { return "12 AM" }
+        if hour < 12  { return "\(hour) AM" }
+        if hour == 12 { return "12 PM" }
+        return "\(hour - 12) PM"
     }
 
     private func dayNumberString(_ date: Date) -> String {
